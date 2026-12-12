@@ -369,3 +369,7 @@
   .lab #labQueue li { min-width: 27px; padding-inline: 5px; height: 32px; font-size: 14px; }
   .lab #labQueue li:not(:first-child)::before { left: -8px; width: 4px; height: 4px; }
 }
+
+@container (max-width: 675px) {
+  .lab .lab-log thead tr th:first-child { width: 100%; white-space: nowrap; }
+}

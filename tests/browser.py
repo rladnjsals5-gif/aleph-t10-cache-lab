@@ -145,6 +145,7 @@ def check_plot(page, kind, groups):
             expected.insert(0, f"{rows[0]['requests']:,}")
         check(cells[i], expected, f"{kind} table {key}")
     check(len(cells), len(groups), f"{kind} table length")
+    check(plot.locator(".pl-scroll").evaluate("el => el.scrollWidth <= el.clientWidth + 1"), True, "expanded table width")
     no_overflow(page)
     plot.locator("summary").press("Enter")
 
@@ -213,7 +214,7 @@ def check_lab(page):
         expect(loc("#labHistory tr")).to_have_count(0)
         expect(loc(".lab-pair li.is-empty")).to_have_count(4)
     for selector, cases in [
-        ("#labCapacity", ["", "0", "9", "1.5", "abc"]),
+        ("#labCapacity", ["", "-1", "0", "9", "1.5", "abc"]),
         ("#labRequests", ["", "A--B", "A,,B", "<tag>", "X" * 81, "A " * 101, "A" * 4097]),
     ]:
         for value in cases:
@@ -238,8 +239,8 @@ def check_paper(page):
     # A page number alone would also pass for a blank canvas.
     picker = page.locator("#pdfSelect")
     expect(picker.locator("option")).to_have_count(10)
-    for number in (1, 2, 10, 9):
-        if number == 2:
+    for number in (1, 2, 3, 4, 5, 6, 7, 8, 10, 9):
+        if 2 <= number <= 8:
             page.locator("#pdfNext").press("Enter")
         elif number == 10:
             picker.select_option("10")

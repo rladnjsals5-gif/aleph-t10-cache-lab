@@ -173,6 +173,13 @@ export function renderPlots(container, data, month) {
     ticks: [60, 50, 40, 30, 20], initial: sizes.indexOf(100)
   })
   container.innerHTML = `<div class="plots">${daily}${splitBars(totals)}${capacity}</div>`
+  for (const table of container.querySelectorAll('[data-plot="daily"] table, [data-plot="counts"] table')) {
+    const columns = table.tHead.rows[0].cells
+    const firstMetric = table.closest('[data-plot="daily"]') ? 2 : 1
+    for (const row of table.tBodies[0].rows) {
+      for (let i = firstMetric; i < row.cells.length; i++) row.cells[i].dataset.heading = columns[i].textContent
+    }
+  }
   wireChart(container.querySelector('[data-plot="daily"]'), days)
   wireChart(container.querySelector('[data-plot="capacity"]'), capacities)
 }
