@@ -1,0 +1,1 @@
+{"name":"aleph-t10-cache-lab","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","start":"python3 -m http.server 4177 --directory public"}}

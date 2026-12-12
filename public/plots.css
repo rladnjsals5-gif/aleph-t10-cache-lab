@@ -1,0 +1,211 @@
+.plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 456px), 1fr));
+  gap: 18px;
+  min-width: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.plots *, .plots *::before, .plots *::after { box-sizing: border-box; }
+.plots .pl-panel {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.plots [data-plot="daily"] { grid-column: 1 / -1; }
+.plots .pl-head, .plots .pl-key, .plots .pl-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.plots .pl-head { justify-content: space-between; min-height: 38px; flex-wrap: wrap; gap: 8px; }
+.plots h2 { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.35; letter-spacing: -.035em; }
+.plots .pl-panel > p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.plots select {
+  color-scheme: dark;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  background: #162839;
+  border: 1px solid #374d60;
+  border-radius: 8px;
+  padding: 7px 11px;
+  min-height: 38px;
+  color: var(--text);
+  cursor: pointer;
+}
+.plots select:hover { border-color: var(--teal); }
+.plots :is(select, summary, .pl-scroll):focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+/* 한 막대 안에서 건수와 비율을 함께 읽을 수 있다. */
+.plots .pl-hit { --bar: var(--teal); }
+.plots .pl-miss { --bar: #ffbd8e; }
+.plots .pl-key { color: #c8d8e5; font-size: 13px; }
+.plots .pl-key span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+  background: var(--bar);
+}
+.plots .pl-bars { display: grid; gap: 19px; margin: 27px 0 24px; }
+.plots .pl-bar-row { display: grid; grid-template-columns: 105px 1fr; gap: 8px; }
+.plots .pl-name { gap: 8px; font-size: 14px; font-weight: 600; }
+.plots .pl-name b { font-family: var(--mono); font-size: 15px; }
+.plots .pl-split { display: flex; border-radius: 6px; overflow: hidden; }
+.plots .pl-split span {
+  padding: 8px 0;
+  background: var(--bar);
+  display: grid;
+  text-align: center;
+  color: #081521;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.plots .pl-split strong { color: inherit; font: 700 14px/1.5 var(--mono); }
+.plots .pl-split .pl-miss { box-shadow: inset 2px 0 var(--surface); }
+
+/* 눈금과 선택선은 플롯의 실제 크기를 기준으로 배치한다. */
+.plots .pl-chart {
+  position: relative;
+  margin: 30px 14px 40px 42px;
+  height: clamp(235px, 27cqw, 305px);
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  font: 12px/1.25 var(--mono);
+  color: var(--muted);
+}
+.plots [data-plot="capacity"] .pl-chart { height: 165px; }
+.plots .pl-chart svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.plots .pl-chart polyline { stroke-linejoin: round; stroke-linecap: round; }
+.plots .pl-chart circle { stroke: var(--surface); stroke-width: 1.25; }
+.plots .pl-chart .is-point circle { r: 5px; stroke: var(--text); stroke-width: 1.65; }
+.plots .pl-grid {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+.plots .pl-grid span { position: absolute; right: calc(100% + 12px); transform: translateY(-50%); white-space: nowrap; }
+.plots .pl-x {
+  position: absolute;
+  top: calc(100% + 12px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.plots .pl-x.is-point { color: var(--text); font-weight: 700; }
+.plots .pl-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #9eb8cc;
+  pointer-events: none;
+}
+.plots .pl-readout {
+  display: grid;
+  gap: 16px 8px;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 12px 0 20px;
+}
+.plots [data-plot="capacity"] .pl-readout { grid-template-columns: repeat(2, 1fr); }
+.plots .pl-readout > div { display: grid; gap: 4px; }
+.plots .pl-readout div span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c6d4e0;
+  font-size: 13px;
+}
+.plots .pl-readout i { width: 19px; border-top: 3px solid; }
+.plots .pl-readout .pl-dash { border-top-style: dashed; }
+.plots .pl-readout strong { font: 650 clamp(17px, 3.6cqw, 21px)/1.25 var(--mono); }
+.plots .pl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* 본문 너비를 넘는 표는 내부에서만 스크롤하고 첫 열은 유지한다. */
+.plots details { margin-top: auto; border-top: 1px solid var(--line); }
+.plots summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+  color: #c6d4e0;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 0 3px;
+  margin-bottom: -4px;
+  cursor: pointer;
+}
+.plots summary::-webkit-details-marker { display: none; }
+.plots summary::after {
+  content: "";
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  width: 8px;
+  height: 8px;
+  margin: 0 5px 4px;
+  transform: rotate(45deg);
+}
+.plots details[open] summary::after { transform: rotate(225deg); margin: 4px 5px 0; }
+.plots summary:hover, .plots details[open] summary { color: var(--teal); }
+.plots .pl-scroll { width: 100%; margin: 16px 0 0; overflow-x: auto; }
+.plots table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #d9e5ee;
+}
+.plots :is(th, td) { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: right; }
+.plots th { font-weight: 600; }
+.plots thead th { color: var(--muted); }
+.plots th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  text-align: left;
+  padding-left: 0;
+  border-right: 1px solid var(--line);
+}
+.plots tbody tr:hover > * { background: #172a3a; }
+
+@container (max-width: 885px) {
+  .plots [data-plot="daily"] .pl-x:nth-child(even of .pl-x) { display: none; }
+}
+@container (max-width: 535px) {
+  .plots [data-plot="daily"] .pl-x:not(:nth-child(4n + 1 of .pl-x)) { display: none; }
+  .plots [data-plot="daily"] .pl-readout { grid-template-columns: repeat(2, 1fr); }
+  .plots [data-plot="capacity"] .pl-x[data-index="0"] { transform: translateX(-85%); }
+  .plots [data-plot="capacity"] .pl-x[data-index="1"] { transform: translateX(-15%); }
+}
+@container (max-width: 395px) {
+  .plots .pl-bar-row { grid-template-columns: 1fr; }
+  .plots .pl-chart { margin-left: 34px; font-size: 11px; }
+  .plots [data-plot="capacity"] .pl-x[data-index="2"] { transform: translateX(-67%); }
+  .plots [data-plot="capacity"] .pl-x[data-index="3"] { transform: translateX(-33%); }
+  .plots .pl-grid span { right: calc(100% + 8px); }
+  .plots .pl-split strong { font-size: 13px; }
+  .plots .pl-readout div span { font-size: 12px; gap: 5px; }
+  .plots .pl-readout i { width: 14px; }
+}
+@container (max-width: 252px) {
+  .plots .pl-readout div span { font-size: 11px; }
+  .plots .pl-split span { font-size: 11px; }
+  .plots .pl-split strong { font-size: 12px; }
+}
