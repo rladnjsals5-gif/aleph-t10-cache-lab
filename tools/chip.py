@@ -102,8 +102,8 @@ a('''</g>
 <path d="M0 -19L28 -6L0 7L-28 -6Z" fill="#073441"/>
 </g>''')
 # Floating notations
-for x,y,t,d in [(159,116,"FIFO","M44 0h40l45 38"),(648,318,"LRU","M-39 0h-22l-31 -30")]:
-    a(f'<g transform="translate({x} {y})"><path d="{d}" stroke="#68d9d1" stroke-width="1.3"/><circle cx="{129 if x<200 else -92}" cy="{38 if x<200 else -30}" r="4" fill="#c3fff5"/><rect x="-41" y="-16" width="82" height="32" rx="5" stroke="#267677" fill="#0a222f"/><text x="1" y="5.5" fill="#85fbea" text-anchor="middle" font-family="monospace" font-size="17" letter-spacing="2">{t}</text></g>')
+for x,y,t,d in [(159,116,"저장 순서","M53 0h31l45 38"),(648,318,"사용 순서","M-53 0h-8l-31 -30")]:
+    a(f'<g transform="translate({x} {y})"><path d="{d}" stroke="#68d9d1" stroke-width="1.3"/><circle cx="{129 if x<200 else -92}" cy="{38 if x<200 else -30}" r="4" fill="#c3fff5"/><rect x="-54" y="-19" width="108" height="38" rx="5" stroke="#267677" fill="#0a222f"/><text x="0" y="7" fill="#85fbea" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600">{t}</text></g>')
 a('</svg>')
 (Path(__file__).resolve().parents[1]/'public'/'assets'/'cache.svg').write_text(''.join(svg))
 

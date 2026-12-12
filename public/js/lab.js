@@ -18,10 +18,10 @@ function icon(name) {
     stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${icons[name]}</svg>`;
 }
 
-function policyPanel(id, name, rule, order) {
+function policyPanel(id, name, koreanName, rule, order) {
   return `<section class="lab-policy" id="${id}" aria-labelledby="${id}Name">
     <div class="lab-heading">
-      <h2 id="${id}Name">${name}</h2>
+      <h2 id="${id}Name">${koreanName} <small>${name}</small></h2>
       <span class="lab-badge" data-result></span>
     </div>
     <p class="lab-rule">${rule}</p>
@@ -45,7 +45,7 @@ const template = `<div class="lab">
   <form class="lab-setup" novalidate>
     <div class="lab-fields">
       <div class="lab-size">
-        <label for="labCapacity">캐시 크기 <span>(칸)</span></label>
+        <label for="labCapacity">저장 칸 수</label>
         <div class="lab-adjust">
           <button type="button" id="labLess" aria-label="한 칸 줄이기">−</button>
           <input id="labCapacity" type="text" inputmode="numeric" autocomplete="off"
@@ -67,8 +67,8 @@ const template = `<div class="lab">
         </div>
       </div>
     </div>
-    <p id="labHint">캐시 1~${LIMITS.slots}칸 · 요청 최대 ${LIMITS.requests}개. 요청은 하이픈(-), 쉼표 또는 공백으로 구분하세요.
-      경로 안의 하이픈은 그대로 유지됩니다.</p>
+    <p id="labHint">캐시 1~${LIMITS.slots}칸 · 요청 최대 ${LIMITS.requests}개. 같은 이름은 같은 자료를 뜻합니다. 요청은 붙임표(-), 쉼표 또는 공백으로 구분하세요.
+      웹 경로 안의 붙임표는 그대로 유지됩니다.</p>
     <p id="labError" role="alert" hidden></p>
     <div class="lab-track">
       <div class="lab-counter"><span>처리한 요청</span><b id="labCount"></b></div>
@@ -81,9 +81,10 @@ const template = `<div class="lab">
       <span id="labNext"></span>
     </div>
   </form>
+  <p class="lab-guide"><strong>적중</strong>은 요청한 자료가 캐시에 있는 경우, <strong>미스</strong>는 없는 경우입니다. 적중률과 미스율은 지금까지 처리한 요청 중 각각의 비율입니다.</p>
   <div class="lab-pair">
-    ${policyPanel('labFifo', 'FIFO', '먼저 저장한 항목부터 교체합니다.', '최근 저장')}
-    ${policyPanel('labLru', 'LRU', '사용한 지 가장 오래된 항목부터 교체합니다.', '최근 사용')}
+    ${policyPanel('labFifo', 'FIFO', '선입선출', '먼저 넣은 자료부터 비웁니다. 다시 사용해도 순서는 그대로입니다.', '최근 저장')}
+    ${policyPanel('labLru', 'LRU', '최근 사용 기준', '사용한 지 가장 오래된 자료부터 비웁니다. 다시 사용한 자료는 맨 뒤로 갑니다.', '최근 사용')}
   </div>
   <div class="lab-verdict" role="status" aria-atomic="true">
     ${icon('compare')}
@@ -130,7 +131,7 @@ function drawPolicy(panel, policy, capacity, frame) {
   const { cache, hit, hits, misses } = frame?.[policy] ?? { cache: [], hits: 0, misses: 0 };
   const total = hits + misses;
   const badge = field('result');
-  badge.textContent = !total ? '대기' : hit ? 'HIT · 적중' : 'MISS · 미스';
+  badge.textContent = !total ? '대기' : hit ? '적중 · 다시 사용' : '미스 · 새로 저장';
   badge.dataset.result = !total ? '' : hit ? 'hit' : 'miss';
 
   const slots = field('slots');

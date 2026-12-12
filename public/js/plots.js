@@ -47,7 +47,7 @@ function splitBars(rows) {
       <h2>조건별 적중과 미스</h2>
       <div class="pl-key" aria-hidden="true"><span class="pl-hit">적중</span><span class="pl-miss">미스</span></div>
     </div>
-    <p>네 조건에서 같은 요청 ${count(rows[0].requests)}건을 평가했습니다.</p>
+    <p>요청한 자료가 캐시에 있으면 적중, 없으면 미스입니다. 네 조건 모두 같은 요청 ${count(rows[0].requests)}건을 사용했습니다.</p>
     <div class="pl-bars" aria-hidden="true">${bars}</div>
     ${table('조건별 적중과 미스', ['조건', '적중(건)', '미스(건)', '적중률', '미스율'], body)}
   </section>`
@@ -83,7 +83,7 @@ function lineChart({ kind, title, note, series, groups, ticks, initial }) {
   return `<section class="pl-panel" data-plot="${kind}">
     <div class="pl-head">
       <h2>${title}</h2>
-      <select aria-label="${daily ? '날짜' : '캐시 용량'} 선택">${options}</select>
+      <select aria-label="${daily ? '날짜' : '캐시 저장 칸 수'} 선택">${options}</select>
     </div>
     <p>${note}</p>
     <div class="pl-chart" aria-hidden="true">
@@ -168,8 +168,8 @@ export function renderPlots(container, data, month) {
     ticks: [50, 45, 40, 35, 30, 25, 20], initial: Math.floor(days.length / 2)
   })
   const capacity = lineChart({
-    kind: 'capacity', title: '용량별 미스율', series: policies, groups: capacities,
-    note: '가로축은 저장 칸 수입니다. 용량을 선택해 두 정책을 비교하세요.',
+    kind: 'capacity', title: '저장 칸 수별 미스율', series: policies, groups: capacities,
+    note: '가로축은 저장 칸 수입니다. 한 칸에는 웹 주소의 경로 하나를 보관합니다.',
     ticks: [60, 50, 40, 30, 20], initial: sizes.indexOf(100)
   })
   container.innerHTML = `<div class="plots">${daily}${splitBars(totals)}${capacity}</div>`

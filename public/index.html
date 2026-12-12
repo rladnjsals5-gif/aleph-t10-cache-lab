@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CACHE LAB · 웹 캐시 연구소</title>
-<meta name="description" content="NASA 웹 요청 219만 건을 재생해 FIFO와 LRU를 비교한 김원민의 웹 캐시 연구. 실험 결과, 원문 논문, 재현 코드와 캐시 실험실을 제공합니다.">
+<title>웹 캐시 연구소 · 김원민</title>
+<meta name="description" content="미국 항공우주국의 웹 요청 219만 건으로 캐시 교체 방식과 저장 칸 수의 효과를 비교했습니다. 김원민의 연구 결과와 논문을 읽고 두 교체 방식을 직접 실험해 보세요.">
 <meta name="theme-color" content="#08121e">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/vendor/pretendard.woff2" crossorigin>
@@ -17,11 +17,11 @@
 <body>
 <a class="skip" href="#content">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="#home" aria-label="CACHE LAB 웹 캐시 연구소 홈"><img src="assets/mark.svg" alt="" width="35" height="35">CACHE LAB</a>
+<a class="logo" href="#home" aria-label="웹 캐시 연구소 홈"><img src="assets/mark.svg" alt="" width="35" height="35">웹 캐시 연구소</a>
 <nav id="nav" aria-label="연구소 메뉴"></nav>
-<a class="git" target="_blank" rel="noopener noreferrer" href="https://github.com/rladnjsals5-gif/aleph-t10-cache-lab" aria-label="GitHub 소스 저장소 새 창" title="GitHub 소스 저장소"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.8 11.8 0 0 0 8.3 23.49c.59.11.81-.25.81-.56v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.37-1.31-1.73-1.31-1.73-1.07-.74.08-.72.08-.72 1.19.08 1.82 1.22 1.82 1.22 1.05 1.81 2.76 1.29 3.43.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.87 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.26 1.22A11.3 11.3 0 0 1 12 6.12c1 0 2 .13 2.96.4 2.27-1.54 3.26-1.22 3.26-1.22.65 1.64.24 2.85.12 3.15.76.83 1.22 1.89 1.22 3.19 0 4.56-2.77 5.55-5.42 5.85.43.37.81 1.09.81 2.2v3.24c0 .31.21.68.82.56A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+<a class="git" target="_blank" rel="noopener noreferrer" href="https://github.com/rladnjsals5-gif/aleph-t10-cache-lab" aria-label="깃허브에서 소스 코드 보기 새 창" title="깃허브에서 소스 코드 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.8 11.8 0 0 0 8.3 23.49c.59.11.81-.25.81-.56v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.37-1.31-1.73-1.31-1.73-1.07-.74.08-.72.08-.72 1.19.08 1.82 1.22 1.82 1.22 1.05 1.81 2.76 1.29 3.43.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.87 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.26 1.22A11.3 11.3 0 0 1 12 6.12c1 0 2 .13 2.96.4 2.27-1.54 3.26-1.22 3.26-1.22.65 1.64.24 2.85.12 3.15.76.83 1.22 1.89 1.22 3.19 0 4.56-2.77 5.55-5.42 5.85.43.37.81 1.09.81 2.2v3.24c0 .31.21.68.82.56A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
 <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
 </div></header>
-<main id="content" tabindex="-1"><noscript>실험과 차트를 보려면 자바스크립트를 켜 주세요. <a href="assets/paper.pdf">연구 논문 PDF</a> · <a href="assets/reproduce.zip">재현 자료</a></noscript></main>
-<footer><div class="wrap"><div><strong>CACHE LAB</strong> 웹 캐시 연구소</div><div>김원민 <i>·</i> SKT ALEPH <i>·</i> T10</div><a href="#verify">연구 재현</a><a href="#references">참고문헌</a><a href="https://github.com/rladnjsals5-gif/aleph-t10-cache-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<main id="content" tabindex="-1"><noscript>실험과 차트를 보려면 자바스크립트를 켜 주세요. <a href="assets/paper.pdf">연구 논문 원문</a> · <a href="assets/reproduce.zip">재현 자료</a></noscript></main>
+<footer><div class="wrap"><div><strong>웹 캐시 연구소</strong></div><div>김원민 <i>·</i> 에스케이텔레콤 알레프 <i>·</i> 개인과제 10</div><a href="#verify">연구 재현</a><a href="#references">참고문헌</a><a href="https://github.com/rladnjsals5-gif/aleph-t10-cache-lab" target="_blank" rel="noopener noreferrer">깃허브 소스 코드 ↗</a></div></footer>
 </body></html>

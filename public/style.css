@@ -204,3 +204,25 @@ footer .wrap div:nth-child(2){margin-right:auto}
 @media(max-width:960px){.overview>div dd.stat-note{font-size:12.5px}}
 @media(max-width:700px){.kicker b{font-size:12px}.overview>div dd.stat-note{font-size:12px;margin-top:3px}.hero{padding-top:31px}}
 @media(max-width:375px){.kicker{letter-spacing:.06em;gap:7px}.overview>div dd.stat-note{font-size:11.5px}.overview>div{padding-left:10px}}
+
+/* Korean labels and the reading key beside the main comparison. */
+.logo { font-family:Pre,sans-serif; font-weight:760; letter-spacing:-.045em }
+.kicker,.kicker b { font:650 14px/1.45 Pre,sans-serif;letter-spacing:.045em }
+.kicker b { color:#afc9cc; font-weight:550 }
+footer strong { font-family:Pre,sans-serif }
+.read-chart { font-size:15px; line-height:1.65; color:#c1d1df; margin:12px 0 }
+.policy-key { display:flex; gap:8px 20px; flex-wrap:wrap; padding:12px 0; border-block:1px solid var(--line); font-size:14px; color:#c8d7e4 }
+.policy-key div { display:flex; gap:8px; align-items:baseline; }
+.policy-key dt { font:500 14px/1.5 var(--mono); color:#94c7ff; min-width:36px }
+.policy-key div+div dt { color:var(--teal) }
+.point-unit { display:block;font-size:14px;line-height:1.6;color:#afc0cf;margin-top:8px }
+@media(max-width:1240px){.hero p{max-width:46vw}}
+@media(max-width:700px){
+  .kicker,.kicker b{font-size:12px;letter-spacing:.03em}
+  .hero p{max-width:450px}
+  .read-chart,.point-unit,.policy-key{font-size:13px}
+  .policy-key{row-gap:5px}
+  .policy-key dt{font-size:13px;min-width:32px}
+  .overview>div dd.stat-note{padding-right:6px}
+  .effects h2{line-height:1.45}
+}

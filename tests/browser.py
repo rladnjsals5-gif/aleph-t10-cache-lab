@@ -300,6 +300,7 @@ def run_viewport(browser, url, data, width, height):
         expect(page.locator(".git")).to_have_attribute("href", "https://github.com/rladnjsals5-gif/aleph-t10-cache-lab")
         check_json(page, data)
         expect(page.locator("#decrease")).to_be_visible()
+        expect(page.locator(".logo")).to_have_text("웹 캐시 연구소")
         page.locator(".skip").press("Enter")
         expect(page.locator("#content")).to_be_focused()
         if mobile:
@@ -312,13 +313,20 @@ def run_viewport(browser, url, data, width, height):
         for route in [*list(ROUTES)[1:], "home"]:
             print(f"  #{route} navigation + refresh", flush=True)
             navigate(page, route)
+            expect(page.locator(".kicker")).not_to_contain_text(re.compile("[A-Za-z]{2,}"))
             if route in ("home", "results"):
                 if route == "home":
                     total = sum(r["requests"] for r in data["날짜별특성"])
                     expect(page.locator(".overview dd").first).to_contain_text(f"{total:,}")
                 for month in ("1995-07", "1995-08"):
                     check_month(page, data, month, route == "results")
+                    expect(page.locator(".policy-key")).to_contain_text("먼저 저장한")
+                    expect(page.locator(".policy-key")).to_contain_text("가장 오래된")
+                    expect(page.locator(".point-unit")).to_contain_text("퍼센트포인트")
             elif route == "lab":
+                expect(page.locator("#labFifoName")).to_have_text("선입선출 FIFO")
+                expect(page.locator("#labLruName")).to_have_text("최근 사용 기준 LRU")
+                expect(page.locator(".lab-guide")).to_contain_text("캐시에 있는 경우")
                 check_lab(page)
             elif route == "paper":
                 check_paper(page)

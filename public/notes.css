@@ -64,7 +64,7 @@
 .notes dt { font-weight: 650; }
 .notes .n-terms { margin-top: 22px; }
 .notes .n-terms dt { color: var(--teal); font: 600 17px/1.5 var(--mono); }
-.notes .n-terms small { display: block; font: 400 12px/1.55 system-ui,sans-serif; color: var(--muted); }
+.notes .n-terms small { display: block; font: 500 14px/1.55 Pre,sans-serif; color: var(--muted); }
 
 /* A two-slot trace with the eviction candidate always on the left. */
 .notes table { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
@@ -171,8 +171,13 @@
 .notes .n-cite .n-foot { margin-top: 6px; line-height: 1.55; }
 .notes .n-cite .n-sources { gap: 6px 18px; }
 .notes .n-excluded { font-size: 15px; }
-.notes .n-excluded p:nth-child(3) { margin-top: 22px; }
-.notes .n-excluded p:nth-child(even) { margin-top: 4px; color: var(--muted); }
+.notes .n-excluded h3 { font-size: 17px; }
+.notes .n-excluded p + h3 { margin-top: 24px; }
+.notes .n-excluded > p { margin-top: 6px; color: var(--muted); }
+.notes .n-original { margin-top: 6px; font-size: 14px; }
+.notes .n-original summary { width: fit-content; padding-block: 4px; color: var(--n-body); }
+.notes .n-original summary:hover, .notes .n-original[open] summary { color: var(--teal); }
+.notes .n-original p { margin-top: 6px; line-height: 1.55; }
 .notes .n-limits, .notes .n-plan { margin-top: 20px; counter-reset: item; }
 .notes .n-limits { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 44px; }
 .notes .n-limits li, .notes .n-plan li {

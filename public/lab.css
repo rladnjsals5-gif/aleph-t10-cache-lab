@@ -373,3 +373,15 @@
 @container (max-width: 675px) {
   .lab .lab-log thead tr th:first-child { width: 100%; white-space: nowrap; }
 }
+
+.lab .lab-guide { margin: 4px 0 0; color: #b7cbdc; line-height: 1.7; font-size: 15px; }
+.lab .lab-guide strong { color: var(--lab-hit); }
+.lab .lab-guide strong + strong { color: var(--lab-miss); }
+.lab .lab-policy h2 { font: 700 21px/1.4 Pre,sans-serif; }
+.lab .lab-policy h2 small { font: 500 15px/1.4 var(--mono); color: var(--policy); }
+@container (max-width: 435px) {
+  .lab .lab-guide { font-size: 14px }
+  .lab .lab-policy h2 { font-size: 18px; gap: 7px }
+  .lab .lab-policy h2 small { font-size: 13px }
+  .lab .lab-badge { padding-inline: 7px; letter-spacing: 0; }
+}
