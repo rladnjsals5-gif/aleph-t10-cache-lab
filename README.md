@@ -24,4 +24,4 @@
 - 핵심 결과의 기본 비교, 미술 제외, 동일 비중은 각각 CSV의 main, omit_art, equal 행과 같다. ai_pct, human_pct는 두 집단의 번복률, diff_pp는 두 비율의 차이, lo_pp와 hi_pp는 근사 95% 구간의 양 끝이다. 차이는 반올림 전 원래 값으로 계산했다.
 - 분석용 행 자료와 검산 코드는 교육 플랫폼 제출용 ZIP에 따로 담았다. 이 사이트는 방문자의 응답을 수집하지 않는다.
 - 원자료는 [Zhou 외의 S2](https://doi.org/10.5281/zenodo.12794511)와 [Vodrahalli 외의 공개 기록](https://github.com/kailas-v/human-ai-interactions)에서 가져왔다. 분석 기준과 한계는 논문 4~8쪽과 21~22쪽에 적었다.
-- 표지는 이 연구를 위해 만든 두 얼굴 일러스트레이션이다. 글꼴은 Noto Serif CJK KR과 Noto Sans CJK KR 중 필요한 글자만 묶은 [SIL OFL 1.1](public/assets/OFL.txt) 적용 파일이다.
+- 첫 화면과 공유 표지에는 청록색 체크 표시가 주홍색 X 모양의 그림자를 드리우는 그림을 사용했다. 글꼴은 Noto Serif CJK KR과 Noto Sans CJK KR 중 필요한 글자만 묶은 [SIL OFL 1.1](public/assets/OFL.txt) 적용 파일이다.
