@@ -1,6 +1,8 @@
 Noto Sans CJK KR, Regular and Bold (subsets for this site)
 © 2014-2021 Adobe (http://www.adobe.com/).
 Copyright 2010-2012 Google Corporation
+Noto Serif CJK KR, Bold (subset for this site)
+© 2017-2024 Adobe (http://www.adobe.com/).
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

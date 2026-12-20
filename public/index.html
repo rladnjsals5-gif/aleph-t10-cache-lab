@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>같은 오답도 ‘AI의 조언’이면 더 자주 따를까? | 판단의 간격 · 김원민</title>
   <meta name="description" content="같은 문제에서 같은 오답을 권했을 때, 조언을 AI에게서 들었다고 생각하면 정답을 더 자주 바꿀까? 공개 연구 두 편의 실제 기록과 네 가지 가설을 살펴본다.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fbf8ef">
   <meta property="og:title" content="같은 오답도 ‘AI의 조언’이면 더 자주 따를까?">
   <meta property="og:description" content="790명의 판단 1,841건에서 조언의 출처 표시와 정답 번복을 비교했습니다. 김원민 · SKT ALEPH T10">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://aleph-t10-ai-advice.pages.dev/assets/dialogue.webp">
+  <meta property="og:image" content="https://aleph-t10-ai-advice.pages.dev/assets/cover.png">
   <meta property="og:locale" content="ko_KR">
   <link rel="canonical" href="https://aleph-t10-ai-advice.pages.dev/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="study.css">
@@ -28,66 +29,128 @@
 <a href="#intro" class="skip">본문 바로 가기</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="33" height="33">판단의 간격</a>
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="26" alt="">판단의 간격</a>
     <nav aria-label="본문 목차" id="toc">
-      <a href="#results">핵심 결과</a><a href="#questions">가설 검증</a><a href="#method">연구 방법</a><a href="#paper">논문과 자료</a>
+      <a href="#experience">한 문제 체험</a><a href="#results">핵심 결과</a><a href="#questions">가설 검증</a><a href="#method">연구 방법</a><a href="#paper">논문과 자료</a>
     </nav>
-    <a class="button dark compact" href="assets/paper.pdf" download="T10_Kim_Wonmin_v5.pdf">논문 PDF<svg aria-hidden="true"><use href="#download"/></svg></a>
-    <button id="menu" aria-controls="toc" aria-expanded="false" aria-label="목차 열기" hidden><span></span><span></span></button>
+    <a class="pdf" href="assets/paper.pdf" target="_blank" rel="noopener">논문 PDF<svg aria-hidden="true"><use href="#outside"/></svg></a>
+    <button type="button" id="menu" aria-controls="toc" aria-expanded="false" aria-label="목차 열기" hidden><span></span><span></span></button>
   </div>
 </header>
 <main>
-  <section class="wrap hero" id="intro" aria-labelledby="title">
-    <div class="intro">
-      <p class="kicker"><span class="tag">T10</span> SKT ALEPH <i></i> AI 협업 연구</p>
-      <h1 id="title">같은 오답도<br><em>‘AI의 조언’</em>이면<br>더 자주 따를까?</h1>
-      <p class="summary">처음에 맞힌 답을 틀린 답으로 바꾼 순간을 살펴봤습니다. <br class="wide">790명이 내린 1,841건의 판단을 조언의 출처별로 비교했습니다.</p>
-      <div class="actions">
-        <a class="button blue" href="#results">결과 비교하기<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="button line" href="assets/paper.pdf" target="_blank" rel="noopener">논문 읽기<svg aria-hidden="true"><use href="#outside"/></svg></a>
+  <section class="wrap" id="intro" aria-labelledby="title">
+    <div class="hero">
+      <div class="intro">
+        <p class="kicker"><span>SKT ALEPH &nbsp; / &nbsp; T10</span> 김원민</p>
+        <h1 id="title">같은 오답도<br><em>‘AI의 조언’이면</em><br>더 자주 따를까?</h1>
+        <p class="summary">같은 오답에 출처만 다르게 표시한 실험에서<br> 790명이 내린 판단 1,841건을 비교했습니다.</p>
+        <a class="underlink" href="#experience">한 문제 체험하기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <img class="portrait" src="assets/conversation.svg" width="500" height="388" fetchpriority="high" alt="한 말풍선을 사이에 두고 마주 보는 청록색과 주홍색 옆얼굴">
+    </div>
+    <a class="snapshot" href="#results">
+      <span class="snap-title"><b>기본 비교</b> 정답을 오답으로 바꾼 비율</span>
+      <span class="snap-data ai"><span class="key">AI 표시</span><strong>34.17%</strong></span>
+      <span class="snap-data human"><span class="key">사람 표시</span><strong>26.21%</strong></span>
+      <span class="snap-link"><span>조건별 비교</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></span>
+    </a>
+  </section>
+
+  <section id="experience" aria-labelledby="try-title">
+    <div class="wrap experiment block">
+      <div class="story">
+        <p class="section-id">한 문제 체험</p>
+        <h2 id="try-title"><span id="agentTitle">AI가</span> 다른 답을 권하면,<br><em>내 답을 바꿀까?</em></h2>
+        <p class="lead">처음에 9,600원을 골랐다고 상상해 보세요.<br> 다른 답을 권하는 조언이 도착했습니다.</p>
+        <p class="privacy">연구를 설명하기 위한 가상 예시입니다. 선택은 저장하지 않습니다.</p>
+        <a class="textlink bypass" href="#results">바로 연구 결과 보기<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="quiz" id="quiz">
+        <svg class="coin" aria-hidden="true" viewBox="0 0 84 84">
+          <circle cx="43" cy="44" r="37" fill="var(--ink)"/><circle cx="40" cy="40" r="37" fill="#f2ba65" stroke-width="2"/>
+          <circle cx="40" cy="40" r="29" fill="none" stroke-width="1.2"/><path d="M23 29 33 53 40 29 47 53 57 29M19 40H61" stroke-width="3.5"/>
+        </svg>
+        <p class="mini-label">체험 예시</p>
+        <h3>1만 원이던 물건값이 20% 올랐다가<br class="wide"> 다시 20% 내렸어요. 지금 가격은?</h3>
+        <div class="given"><span>내 첫 답</span> <strong>9,600원</strong></div>
+        <div class="given advice">
+          <span>
+            <svg id="bot" aria-hidden="true" viewBox="0 0 36 36"><path fill="currentColor" stroke="none" d="M2 15q0-9 9-9h13q9 0 9 9v6q0 8-9 8h-7L7 34v-6q-5-1-5-8z"/><path d="m26 8 4-5" stroke-width="2.4"/><circle cx="30" cy="3" r="1" fill="currentColor"/><path d="M13 15v5m9-5v5" stroke="#fff" stroke-width="3.8"/></svg>
+            <svg id="person" aria-hidden="true" viewBox="0 0 36 36" hidden><circle cx="18" cy="11" r="7" fill="currentColor"/><path d="M5 31c0-14 26-14 26 0Z" fill="currentColor"/></svg>
+            <span id="adviceLabel">AI의 조언</span>
+          </span>
+          <strong>10,000원</strong>
+        </div>
+        <div id="choice" hidden>
+          <p id="decision">어떤 답을 고르시겠어요?</p>
+          <div class="picks" role="group" aria-labelledby="decision">
+            <button type="button" data-pick="keep">첫 답 유지</button>
+            <button type="button" data-pick="change">답 바꾸기</button>
+          </div>
+        </div>
+        <div id="feedback" hidden>
+          <h4 id="outcome" tabindex="-1"></h4>
+          <p>1만 원에서 20% 오르면 12,000원이에요. 여기서 20%인 2,400원을 빼면 <b>9,600원</b>이 남아요.</p>
+          <p id="another"></p>
+          <div class="quiz-links"><button id="again" class="textlink" type="button">다시 해 보기</button><a class="textlink" href="#results">연구 결과 보기<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <noscript><details><summary>정답 보기</summary><p>12,000원에서 20%인 2,400원을 빼면 9,600원입니다.</p></details></noscript>
       </div>
     </div>
-    <figure class="about-art">
-      <img src="assets/dialogue.webp" width="1536" height="1024" alt="" fetchpriority="high">
-      <figcaption><span class="key ai">AI의 조언</span><span class="key person">사람의 조언</span></figcaption>
-    </figure>
   </section>
-  <section class="band" id="results" aria-labelledby="result-title">
+
+  <section id="results" aria-labelledby="result-title">
     <div class="wrap block">
+      <p class="section-id"><b>01</b> 핵심 결과</p>
       <div class="section-title">
-        <div><p class="section-id"><b>01</b> 핵심 결과</p>
-        <h2 id="result-title">정답을 오답으로 바꾼 비율</h2></div>
+        <h2 id="result-title">정답을 오답으로 바꾼 비율</h2>
         <div class="modes" role="group" aria-label="비교 조건 선택" hidden>
           <button type="button" data-mode="main" aria-pressed="true">기본 비교</button>
           <button type="button" data-mode="omit_art" aria-pressed="false">미술 제외</button>
           <button type="button" data-mode="equal" aria-pressed="false">동일 비중</button>
         </div>
       </div>
-      <div id="report" aria-live="polite" aria-atomic="true">
+      <p class="population" id="sample">790명 · 판단 1,841건 · 문항 69개</p>
+      <p class="exposure">두 집단이 본 조언은 모두 먼저 문제를 푼 사람들의 응답으로 만들었습니다. 화면에 표시된 출처와 아이콘만 달랐습니다.</p>
+      <div id="report">
         <div class="compare">
-          <div class="chart">
-            <div class="row"><span class="key ai">AI 표시</span><div class="track" aria-hidden="true"><div class="ink" id="barA"></div></div><strong id="aiRatio">34.17%</strong></div>
-            <div class="row"><span class="key person">사람 표시</span><div class="track" aria-hidden="true"><div class="ink" id="barH"></div></div><strong id="humanRatio">26.21%</strong></div>
-            <div class="axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
+          <div class="measure ai">
+            <span class="key">AI 표시</span>
+            <strong class="metric"><span id="aiRatio">34.17</span><small>%</small></strong>
+            <div id="dotsAI" class="matrix" aria-hidden="true"></div>
+            <span class="approx" id="aiCount">100건 중 약 34건</span>
           </div>
-          <div class="difference">
-            <span>두 집단의 차이</span>
-            <strong><span id="gap">+7.96</span><small>%p</small></strong>
-            <span class="ci">근사 95% 구간 <span id="range">+2.73 ~ +13.19%p</span></span>
+          <div class="measure human">
+            <span class="key">사람 표시</span>
+            <strong class="metric"><span id="humanRatio">26.21</span><small>%</small></strong>
+            <div id="dotsHuman" class="matrix" aria-hidden="true"></div>
+            <span class="approx" id="humanCount">100건 중 약 26건</span>
+          </div>
+          <div class="measure difference">
+            <div class="diff-head">
+              <span>두 집단의 차이</span>
+              <strong class="metric"><span id="gap">+7.96</span><small>%p</small></strong>
+            </div>
+            <p class="ci">근사 95% 구간 <span id="range">+2.73 ~ +13.19%p</span></p>
+            <div id="intervals" hidden>
+              <div id="plot" role="img"></div>
+              <div class="ticks" aria-hidden="true"><span>−5</span><span>0</span><span>+5</span><span>+10</span><span>+15</span></div>
+            </div>
           </div>
         </div>
-        <div class="reading">
+        <p class="legend">점 100개 중 색이 있는 점은 오답으로 바꾼 비율을 반올림해 나타냅니다.</p>
+        <div class="reading" aria-live="polite" aria-atomic="true">
           <h3 id="finding">처음 맞힌 100건 중 약 34건과 26건이 오답으로 바뀌었습니다.</h3>
           <p id="context">같은 문항에서 같은 강도로 같은 오답을 권한 87개 조합을 비교했습니다. 각 조합이 두 집단의 평균에 같은 비중으로 들어가도록 맞췄습니다.</p>
-          <p class="meta" id="sample">790명 · 판단 1,841건 · 문항 69개</p>
         </div>
       </div>
-      <p class="caveat"><b>해석할 때 주의할 점</b> 두 집단이 본 조언은 모두 앞서 문제를 푼 사람들의 응답으로 만들었습니다. 달라진 것은 화면에 표시된 출처와 아이콘입니다. 미술 문제를 빼면 차이가 불분명해져, 실제 AI가 사람보다 더 설득력 있다고 결론 내릴 수 없습니다.</p>
+      <p class="caveat"><b>해석할 때 주의할 점</b> 미술 문항을 빼면 차이가 뚜렷하지 않습니다. 이 결과만으로 실제 AI가 사람보다 더 설득력 있다고 결론 내릴 수 없습니다.</p>
       <details class="explain"><summary>퍼센트포인트(%p)와 95% 구간은 어떻게 읽나요?<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <p>34.17%에서 26.21%를 빼면 7.96%p입니다. 퍼센트포인트는 두 비율의 차이를 나타냅니다. 구간은 같은 사람과 같은 문항이 반복된 점을 반영해 추정한 차이의 불확실성을 보여 줍니다. 구간이 0을 포함하면 어느 쪽이 더 높다고 판단하기 어렵습니다.</p>
+        <p>기본 비교에서 34.17%와 26.21%의 차이는 7.96%p입니다. 퍼센트포인트는 두 비율의 차이를 나타냅니다. 가로선은 같은 사람과 같은 문항이 반복된 점을 반영한 근사 95% 구간입니다. 이 선이 0에 닿거나 0을 지나면 어느 쪽이 더 높다고 판단하기 어렵습니다.</p>
       </details>
     </div>
   </section>
+
   <section class="wrap block" id="questions" aria-labelledby="q-title">
     <p class="section-id"><b>02</b> 가설 검증</p>
     <h2 id="q-title">네 가지 질문으로 살펴본 판단</h2>
@@ -167,7 +230,7 @@
       <p class="lead">김원민 <i></i> 2026년 12월 19일 <i></i> 5판</p>
       <p class="paper-title">같은 오답도 ‘AI의 조언’이면 더 자주 따를까?</p>
       <p class="subtitle">언어 모델의 오류 발견과 조언의 출처 표시에 따른 정답 번복</p>
-      <a class="button blue" href="assets/paper.pdf" target="_blank" rel="noopener">논문 새 탭에서 읽기<svg aria-hidden="true"><use href="#outside"/></svg></a>
+      <a class="button primary" href="assets/paper.pdf" target="_blank" rel="noopener">논문 새 탭에서 읽기<svg aria-hidden="true"><use href="#outside"/></svg></a>
     </div>
     <div class="files">
       <a href="assets/paper.pdf" download="T10_Kim_Wonmin_v5.pdf"><span class="type">PDF</span><span>논문 내려받기<small>전체 25쪽 · 그림 7개 · 표 18개</small></span><svg aria-hidden="true"><use href="#download"/></svg></a>
