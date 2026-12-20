@@ -126,7 +126,7 @@ h3{font-size:clamp(20px,1.8vw,24px);line-height:1.55;letter-spacing:-.05em}
 #plot{border-inline:1px solid var(--line);background-image:linear-gradient(to right,transparent calc(25% - .7px),#b1beba calc(25% - .7px) calc(25% + .7px),transparent calc(25% + .7px)),linear-gradient(to right, var(--line) 1px, transparent 1px);background-size:100% 100%,25% 100%;position:relative}
 .interval{position:relative;height:27px;color:var(--dim);display:flex;align-items:center}
 .interval.active{color:var(--bright);font-weight:700}
-.interval span{font-size:13px;position:absolute;right:100%;margin-right:16px}
+.interval span{font-size:13px;position:absolute;right:100%;width:max-content;white-space:nowrap;margin-right:16px}
 .interval svg{width:100%;height:24px;overflow:visible;position:absolute;inset:calc(50% - 12px) 0 0}
 .interval line{stroke-width:2;vector-effect:non-scaling-stroke}
 .interval b{height:9px;width:9px;position:absolute;border-radius:50%;transform:translateX(-50%);background:currentColor;box-shadow:0 0 0 1.5px #163533}
@@ -215,7 +215,6 @@ thead{background:#e4ece4;color:var(--teal)}
   .kicker,.kicker>span{font-size:12px;gap:10px}
   h1{font-size:5.1vw;margin:17px 0}
   .summary{font-size:15px;line-height:1.75}
-  .summary br{display:none}
   .underlink{margin-top:13px;font-size:15px}
   .snapshot{grid-template-columns:1.13fr 1fr 1fr auto;gap:3%;min-height:88px;padding:17px 0}
   .snap-title{font-size:13px;line-height:1.48;gap:4px}
